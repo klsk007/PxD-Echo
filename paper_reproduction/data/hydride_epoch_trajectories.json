@@ -1,0 +1,46 @@
+{
+  "source": "Original 8-epoch hydride ablation logs (arm1.325290.out, arm2.325293.out, arm3.325292.out) and res_arm1/2/3.json",
+  "zero_shot": {"force_mae_meV_A": 35.32, "E_rho_pct": 3.569},
+  "arm1_open_loop": {
+    "selected_epoch": 2,
+    "selected": {"force_mae_meV_A": 23.59, "E_rho_pct": 3.571},
+    "epochs": [
+      {"epoch": 1, "force_mae_meV_A": 26.74, "E_rho_pct": 3.575},
+      {"epoch": 2, "force_mae_meV_A": 23.59, "E_rho_pct": 3.527},
+      {"epoch": 3, "force_mae_meV_A": 21.76, "E_rho_pct": 3.563},
+      {"epoch": 4, "force_mae_meV_A": 21.55, "E_rho_pct": 3.605},
+      {"epoch": 5, "force_mae_meV_A": 20.66, "E_rho_pct": 3.571},
+      {"epoch": 6, "force_mae_meV_A": 20.59, "E_rho_pct": 3.605},
+      {"epoch": 7, "force_mae_meV_A": 20.91, "E_rho_pct": 3.600},
+      {"epoch": 8, "force_mae_meV_A": 20.72, "E_rho_pct": 3.586}
+    ]
+  },
+  "arm2_force_only": {
+    "selected_epoch": 1,
+    "selected": {"force_mae_meV_A": 26.38, "E_rho_pct": 2.962},
+    "epochs": [
+      {"epoch": 1, "force_mae_meV_A": 26.38, "E_rho_pct": 2.962},
+      {"epoch": 2, "force_mae_meV_A": 24.08, "E_rho_pct": 3.079},
+      {"epoch": 3, "force_mae_meV_A": 22.38, "E_rho_pct": 3.089},
+      {"epoch": 4, "force_mae_meV_A": 20.93, "E_rho_pct": 3.652},
+      {"epoch": 5, "force_mae_meV_A": 22.11, "E_rho_pct": 3.466},
+      {"epoch": 6, "force_mae_meV_A": 19.97, "E_rho_pct": 3.719},
+      {"epoch": 7, "force_mae_meV_A": 19.90, "E_rho_pct": 3.814},
+      {"epoch": 8, "force_mae_meV_A": 19.24, "E_rho_pct": 3.883}
+    ]
+  },
+  "arm3_joint": {
+    "selected_epoch": 8,
+    "selected": {"force_mae_meV_A": 19.82, "E_rho_pct": 0.952},
+    "epochs": [
+      {"epoch": 1, "force_mae_meV_A": 26.78, "E_rho_pct": 2.414},
+      {"epoch": 2, "force_mae_meV_A": 24.61, "E_rho_pct": 2.187},
+      {"epoch": 3, "force_mae_meV_A": 23.23, "E_rho_pct": 2.929},
+      {"epoch": 4, "force_mae_meV_A": 21.31, "E_rho_pct": 2.111},
+      {"epoch": 5, "force_mae_meV_A": 21.92, "E_rho_pct": 1.449},
+      {"epoch": 6, "force_mae_meV_A": 19.17, "E_rho_pct": 1.135},
+      {"epoch": 7, "force_mae_meV_A": 19.45, "E_rho_pct": 0.987},
+      {"epoch": 8, "force_mae_meV_A": 19.82, "E_rho_pct": 0.952}
+    ]
+  }
+}

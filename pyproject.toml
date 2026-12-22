@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pxd-echo"
+version = "1.0.0"
+description = "PxD-Echo: Universal Electroatomic Potentials Closing the Electron-Lattice Loop in Latent Space"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Xin Chen", email = "xin.chen@iat.cn" }]
+dependencies = [
+  "ase>=3.22",
+  "e3nn>=0.5.1",
+  "numpy>=1.24",
+  "scipy>=1.10",
+  "torch>=2.2",
+]
+
+[project.optional-dependencies]
+dielectric = [
+  "phonopy>=2.30",
+  "pyyaml>=6",
+  "spglib>=2.5",
+  "pyarrow>=17",
+  "requests>=2.31",
+  "psutil>=5.9",
+]
+full = [
+  "vesin>=0.4",
+  "omegaconf>=2.3",
+  "torch-geometric>=2.5",
+]
+dev = [
+  "pytest>=7.4",
+]
+
+[project.urls]
+Homepage = "https://github.com/klsk007/PxD-Echo"
+Repository = "https://github.com/klsk007/PxD-Echo"
+
+[project.scripts]
+pxd-echo-train = "pxd_epc.cli:train_main"
+pxd-echo-predict = "pxd_epc.cli:predict_main"
+pxd-epc-train = "pxd_epc.cli:train_main"
+pxd-epc-predict = "pxd_epc.cli:predict_main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+

@@ -1,0 +1,42 @@
+{
+  "pred_grid_pred_paw": {
+    "mae_val_meV": 50.9573378273647,
+    "mae_ef2_meV": 52.77803718705896,
+    "gap_ref_eV": 1.22743,
+    "gap_pred_eV": 1.4679389999999994,
+    "gap_err_meV": 240.50899999999942,
+    "ef_ref_eV": 8.5934,
+    "ef_pred_eV": 8.652,
+    "align_shift_eV": 0.02382943351800712
+  },
+  "dft_grid_pred_paw": {
+    "mae_val_meV": 39.568819672194024,
+    "mae_ef2_meV": 46.18774103642921,
+    "gap_ref_eV": 1.22743,
+    "gap_pred_eV": 1.1449449999999999,
+    "gap_err_meV": -82.48500000000014,
+    "ef_ref_eV": 8.5934,
+    "ef_pred_eV": 8.6968,
+    "align_shift_eV": -0.07362135595567748
+  },
+  "pred_grid_dft_paw": {
+    "mae_val_meV": 53.42692363855408,
+    "mae_ef2_meV": 48.6860562379136,
+    "gap_ref_eV": 1.22743,
+    "gap_pred_eV": 1.547637,
+    "gap_err_meV": 320.2069999999999,
+    "ef_ref_eV": 8.5934,
+    "ef_pred_eV": 8.5466,
+    "align_shift_eV": 0.09948811495844981
+  },
+  "dft_grid_dft_paw_check": {
+    "mae_val_meV": 0.0,
+    "mae_ef2_meV": 0.0,
+    "gap_ref_eV": 1.22743,
+    "gap_pred_eV": 1.22743,
+    "gap_err_meV": 0.0,
+    "ef_ref_eV": 8.5934,
+    "ef_pred_eV": 8.5934,
+    "align_shift_eV": 0.0
+  }
+}
