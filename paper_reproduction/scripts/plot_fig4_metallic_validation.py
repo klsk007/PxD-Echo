@@ -38,27 +38,36 @@ def panel_a_phonons(ax, phonon):
     h3s = phonon["H3S_175GPa_conv8"]
     mgb2 = phonon["MgB2_2x2x1_sc12"]
 
+    if "omega_base_meV" in h3s and "omega_base_meV" in mgb2:
+        ax.scatter(h3s["omega_dft_meV"], h3s["omega_base_meV"], s=21, marker="o",
+                   facecolors="none", edgecolors="#7E8E9F", lw=0.80, zorder=2,
+                   label="EquiformerV3 base (open)")
+        ax.scatter(mgb2["omega_dft_meV"], mgb2["omega_base_meV"], s=23, marker="^",
+                   facecolors="none", edgecolors="#7E8E9F", lw=0.80, zorder=2)
+
     ax.scatter(h3s["omega_dft_meV"], h3s["omega_ml_meV"], s=20, marker="o",
                color=NAVY, edgecolors="white", lw=0.3, zorder=3,
-               label=rf"$\mathrm{{H_3S}}$ (175 GPa, MAE {h3s['omega_mae_meV']:.2f} meV)")
+               label=rf"PxD-Echo-0 $\mathrm{{H_3S}}$ (RMSE {h3s['omega_rmse_meV']:.2f} vs {h3s['omega_base_rmse_meV']:.2f} meV)")
     ax.scatter(mgb2["omega_dft_meV"], mgb2["omega_ml_meV"], s=22, marker="^",
                color=CORAL, edgecolors="white", lw=0.3, zorder=4,
-               label=rf"$\mathrm{{MgB_2}}$ ($2\times 2\times 1$, MAE {mgb2['omega_mae_meV']:.2f} meV)")
+               label=rf"PxD-Echo-0 $\mathrm{{MgB_2}}$ (MAE {mgb2['omega_mae_meV']:.2f} vs {mgb2['omega_base_mae_meV']:.2f} meV)")
 
     ax.set(xlim=(0, 230), ylim=(0, 230),
            xticks=[0, 40, 80, 120, 160, 200],
            yticks=[0, 40, 80, 120, 160, 200],
            xlabel=r"DFT $\hbar\omega$ (meV)",
-           ylabel=r"PxD-Echo-0 $\hbar\omega$ (meV)")
+           ylabel=r"Predicted $\hbar\omega$ (meV)")
     ax.grid(False)
-    ax.legend(loc="upper left", fontsize=6.4, handlelength=1.4, handletextpad=0.4, frameon=False)
+    ax.legend(loc="upper left", fontsize=5.9, handlelength=1.3, handletextpad=0.35, labelspacing=0.30, frameon=False)
     n_tot = h3s["n_optical_modes"] + mgb2["n_optical_modes"]
     n_imag = h3s["n_imaginary_ml"] + mgb2["n_imaginary_ml"]
-    ax.text(0.96, 0.08,
+    ax.text(0.96, 0.07,
             f"{n_tot}/{n_tot} stable ({n_imag} imaginary)\n"
-            rf"$\mathrm{{H_3S}}$ pressure: {h3s['pressure_ml_GPa']:.1f} vs {h3s['pressure_dft_GPa']:.1f} GPa",
-            transform=ax.transAxes, ha="right", va="bottom", fontsize=6.4, color=INK,
-            bbox=dict(boxstyle="round,pad=0.35", fc="white", ec="#C5CFD8", lw=0.6))
+            rf"$\mathrm{{H_3S}}$ $P$: {h3s['pressure_ml_GPa']:.1f} (Echo) vs {h3s['pressure_base_GPa']:.1f} (EqV3)"
+            "\n"
+            rf"DFT: {h3s['pressure_dft_GPa']:.1f} GPa ($4.8\times$ lower $|\Delta P|$)",
+            transform=ax.transAxes, ha="right", va="bottom", fontsize=5.9, color=INK,
+            bbox=dict(boxstyle="round,pad=0.32", fc="white", ec="#C5CFD8", lw=0.6))
 
 
 def panel_b_multisc(ax, training):

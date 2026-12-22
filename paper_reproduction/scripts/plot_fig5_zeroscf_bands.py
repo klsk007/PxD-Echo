@@ -41,17 +41,47 @@ def read_json(name: str):
     return json.loads((DATA / name).read_text(encoding="utf-8"))
 
 
-def thin_k_ticks(ticks_x, ticks_lbl, min_frac=0.18):
+def thin_k_ticks(ticks_x, ticks_lbl, min_frac=0.13):
     if not ticks_x:
         return [], []
+    n = len(ticks_x)
+    if n <= 2:
+        return list(ticks_x), list(ticks_lbl)
     span = max(ticks_x[-1] - ticks_x[0], 1e-6)
-    kx, kl = [ticks_x[0]], [ticks_lbl[0]]
-    for x, l in zip(ticks_x[1:-1], ticks_lbl[1:-1]):
-        if (x - kx[-1]) / span >= min_frac and (ticks_x[-1] - x) / span >= min_frac * 0.85:
-            kx.append(x)
-            kl.append(l)
-    kx.append(ticks_x[-1])
-    kl.append(ticks_lbl[-1])
+    kept = {0, n - 1}
+
+    def fits(idx: int, base_gap: float) -> bool:
+        x = ticks_x[idx]
+        lbl = ticks_lbl[idx]
+        for k in kept:
+            gap = base_gap
+            if ("|" in lbl and "|" in ticks_lbl[k]):
+                gap = max(gap, 0.155)
+            elif ("|" in lbl or "|" in ticks_lbl[k]) and k not in (0, n - 1):
+                gap = max(gap, 0.145)
+            if abs(x - ticks_x[k]) / span < gap:
+                return False
+        return True
+
+    # Priority 1: discontinuous Brillouin-zone path boundaries (e.g. X|M, A|L, Z|L)
+    for idx in range(1, n - 1):
+        if "|" in ticks_lbl[idx] and fits(idx, 0.118):
+            kept.add(idx)
+    # Priority 2: interior Gamma points
+    for idx in range(1, n - 1):
+        if r"\Gamma" in ticks_lbl[idx] and idx not in kept and fits(idx, 0.125):
+            kept.add(idx)
+    # Priority 3: remaining high-symmetry k-points
+    for idx in range(1, n - 1):
+        if idx not in kept and fits(idx, min_frac):
+            kept.add(idx)
+
+    order = sorted(kept)
+    kx = [ticks_x[idx] for idx in order]
+    kl = [ticks_lbl[idx] for idx in order]
+    for j in range(len(kl) - 1):
+        if kl[j] == kl[j + 1]:
+            raise ValueError(f"Duplicate consecutive k-tick label {kl[j]} in {kl}")
     return kx, kl
 
 
@@ -131,9 +161,11 @@ def draw_bands(fig, band_rows, kpaths):
         fig.text(x0 - 0.015, 0.788, ltr, fontsize=9.0, fontweight="bold", color=INK, va="center")
         ax.set_title(title, fontsize=7.2, fontweight="bold", color=INK, pad=4)
 
-        for vx in kp["ticks_x"]:
+        for vx, vlbl in zip(kp["ticks_x"], kp["ticks_label"]):
             if 0 < vx < k[-1]:
-                ax.axvline(vx, color="#B8C4D0", lw=0.55, zorder=0)
+                is_jump = "|" in vlbl
+                ax.axvline(vx, color="#8A99A8" if is_jump else "#C5CFD9",
+                           lw=0.68 if is_jump else 0.48, zorder=0)
         ax.axhline(0.0, color=INK, lw=0.65, ls=":", zorder=1)
 
         jumps = [j + 1 for j in kp["jump_edges"]]
@@ -143,7 +175,7 @@ def draw_bands(fig, band_rows, kpaths):
 
         ax.set(xlim=(0, k[-1]), ylim=(lo, hi))
         ax.set_yticks(np.arange(np.ceil(lo / 2) * 2, hi + 0.01, 2))
-        tx, tl = thin_k_ticks(kp["ticks_x"], kp["ticks_label"], min_frac=0.18)
+        tx, tl = thin_k_ticks(kp["ticks_x"], kp["ticks_label"], min_frac=0.13)
         ax.set_xticks(tx, tl)
         ax.tick_params(axis="x", labelsize=6.1, pad=2.0, length=2.0)
         ax.tick_params(axis="y", labelsize=6.3, pad=1.8, length=2.0)
