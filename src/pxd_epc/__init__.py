@@ -1,4 +1,4 @@
-"""PxD-Echo: Universal Electroatomic Potentials Closing the Electron-Lattice Loop in Latent Space.
+"""PxD-Echo: Universal Electroatomic Potentials Closing the Electron-Lattice Loop.
 
 Couples O(3)-equivariant valence electron multipoles and reciprocal-space electrostatic
 screening back into conservative potential energy, forces, virial stress, and polar dielectric response.
@@ -18,11 +18,19 @@ from .graph import (
     build_crystal_graph,
     minimum_image_displacement,
 )
-from .model import PxDEPCCalculator, PxDEPCConfig, PxDEPCModel
+from .model import (
+    EV_A3_TO_GPA,
+    PxDEPCCalculator,
+    PxDEPCConfig,
+    PxDEPCModel,
+    bundled_eden_readout_yaml,
+)
 from .screening import ScreenedHartreeLayer
 
 __all__ = [
     "__version__",
+    "EV_A3_TO_GPA",
+    "bundled_eden_readout_yaml",
     "DifferentiableCrystalGraph",
     "build_crystal_graph",
     "minimum_image_displacement",

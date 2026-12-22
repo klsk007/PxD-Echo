@@ -119,6 +119,11 @@ def sym_tensor_to_voigt(stress_3x3: torch.Tensor) -> torch.Tensor:
     return torch.stack([s[0, 0], s[1, 1], s[2, 2], s[1, 2], s[0, 2], s[0, 1]])
 
 
+def bundled_eden_readout_yaml() -> Path:
+    """Return the packaged EdenGNN readout config matching PxD-Echo-0.pt."""
+    return Path(__file__).resolve().parent / "data" / "eden-readout.yaml"
+
+
 class PxDEPCModel(nn.Module):
     """Closed-loop O(3)-equivariant electron-phonon coupled potential & density model."""
 
@@ -133,6 +138,10 @@ class PxDEPCModel(nn.Module):
         super().__init__()
         self.config = config or PxDEPCConfig()
         self.dev = torch.device(device)
+        if self.config.decoder_type == "edengnn" and eden_yaml_path is None:
+            default_yaml = bundled_eden_readout_yaml()
+            if default_yaml.is_file():
+                eden_yaml_path = default_yaml
         self._init_provenance: dict[str, Any] = dict(
             eqv3_sha256=_sha256_file(eqv3_checkpoint),
             eden_yaml_sha256=_sha256_file(eden_yaml_path),

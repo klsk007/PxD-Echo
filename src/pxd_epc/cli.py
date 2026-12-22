@@ -138,7 +138,8 @@ def predict_main(argv: list[str] | None = None):
     ap.add_argument("structure", help="Input POSCAR / CIF / VASP structure")
     ap.add_argument("--ckpt", required=True, help="Trained PxD-Echo checkpoint (.pt)")
     ap.add_argument("--eqv3", default=None, help="EqV3 checkpoint if backbone_type='eqv3'")
-    ap.add_argument("--eden-yaml", default=None, help="eden-readout.yaml if decoder_type='edengnn'")
+    ap.add_argument("--strict-sha256", action="store_true", help="Verify upstream EqV3 OMat-G SHA-256 checksum")
+    ap.add_argument("--eden-yaml", default=None, help="eden-readout.yaml (defaults to bundled config)")
     ap.add_argument("--potcar", default=None, help="PAW POTCAR (e.g. La + H_h) for total valence CHGCAR")
     ap.add_argument("--grid", nargs=3, type=int, default=None, metavar=("NX", "NY", "NZ"))
     ap.add_argument("--chgcar-out", default=None, help="Output total valence FFT-grid VASP5 CHGCAR(.gz) (requires --grid and --potcar)")
@@ -161,6 +162,7 @@ def predict_main(argv: list[str] | None = None):
         args.ckpt,
         eqv3_checkpoint=args.eqv3,
         eden_yaml_path=args.eden_yaml,
+        strict_eqv3_sha256=args.strict_sha256,
         device=args.device,
     )
     model.eval()
