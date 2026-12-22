@@ -132,15 +132,20 @@ def ed_fig1() -> None:
     panel_letter(fig, 260, 10, "b")
     ax = axes(fig, 298, 28, 198, 134)
     x = np.arange(3)
-    regimes = ("Zero-shot", "Open-loop (F only)", "Closed-loop (F only)", "PxD-Echo (F + \u03c1)")
+    regimes = (
+        "Zero-shot",
+        "Open-loop (F only, ep. 2)",
+        "Closed-loop (F only, ep. 1)",
+        "PxD-Echo (F + \u03c1, ep. 8)",
+    )
     cols = (SLATE, BLUE, GOLD, CORAL)
     for i, (errors, name, color) in enumerate(zip(HYDRIDE_GPA, regimes, cols)):
         ax.bar(x + 0.195 * (i - 1.5), errors, width=0.175, color=color, label=name)
-    ax.set(xlim=(-0.55, 2.55), ylim=(0, 7.25), yticks=[0, 2, 4, 6], ylabel="Virial stress MAE (GPa)")
+    ax.set(xlim=(-0.55, 2.55), ylim=(0, 7.35), yticks=[0, 2, 4, 6], ylabel="Virial stress MAE (GPa)")
     ax.set_xticks(x, [r"$\mathrm{CaH_6}$", r"$\mathrm{LaH_{10}}$", r"$\mathrm{H_3S}$"])
     ax.grid(False)
-    ax.legend(loc="upper left", ncol=2, fontsize=5.6, columnspacing=0.65,
-              handlelength=1.0, handletextpad=0.32, labelspacing=0.20, frameon=False)
+    ax.legend(loc="upper left", ncol=2, fontsize=5.1, columnspacing=0.45,
+              handlelength=0.95, handletextpad=0.28, labelspacing=0.20, frameon=False)
 
     # c: Hydride paired 3D charge-redistribution error E_{Delta,rel} (%)
     panel_letter(fig, 4, 200, "c")
@@ -149,11 +154,11 @@ def ed_fig1() -> None:
     for j, (name, color) in enumerate(zip(regimes, cols)):
         ax.bar(x4 + 0.195 * (j - 1.5), REDIST_REL[:, j], width=0.175, color=color, label=name)
     ax.set_xticks(x4, [r"$\mathrm{CaH_6}$", r"$\mathrm{LaH_{10}}$", r"$\mathrm{H_3S}$", "Pooled"])
-    ax.set(xlim=(-0.58, 3.58), ylim=(0, 82.0), yticks=[0, 20, 40, 60, 80],
+    ax.set(xlim=(-0.58, 3.58), ylim=(0, 83.0), yticks=[0, 20, 40, 60, 80],
            ylabel=r"Redistribution error $E_{\Delta,\mathrm{rel}}$ (%)")
     ax.grid(False)
-    ax.legend(loc="upper left", ncol=2, fontsize=5.5, columnspacing=0.60,
-              handlelength=1.0, handletextpad=0.30, labelspacing=0.20, frameon=False)
+    ax.legend(loc="upper left", ncol=2, fontsize=5.0, columnspacing=0.42,
+              handlelength=0.95, handletextpad=0.26, labelspacing=0.20, frameon=False)
 
     # d: Forward-only MgO & dense megabar H3S (175 GPa) GPU compute scaling
     panel_letter(fig, 260, 200, "d")

@@ -69,16 +69,16 @@ def panel_a_ablation(ax: plt.Axes, stage_a: dict) -> None:
     variants = [
         ("geometry_val", "Geometry", SLATE, "o", -0.22),
         ("onsite_tp_val", "On-site frozen", TEAL, "s", 0.0),
-        ("bond_tp_val", "Bond flux (\u221248.5% loss)", CORAL, "D", 0.22),
+        ("bond_tp_val", "Bond flux (\u221248.5% vs geom.)", CORAL, "D", 0.22),
     ]
     # Custom per-(variant, metric) label offsets (dx_pt, dy_pt, ha, va) to prevent any overlap
     label_offsets = {
         (0, 0): (4.0, 2.5, "left", "bottom"),
         (1, 0): (4.0, 1.0, "left", "bottom"),
         (2, 0): (0.0, -10.5, "center", "top"),
-        (0, 1): (-3.5, 4.5, "right", "bottom"),
-        (1, 1): (0.0, 6.5, "center", "bottom"),
-        (2, 1): (4.0, -1.0, "left", "center"),
+        (0, 1): (0.0, 6.5, "center", "bottom"),
+        (1, 1): (4.0, 1.5, "left", "bottom"),
+        (2, 1): (4.0, -2.0, "left", "center"),
         (0, 2): (0.0, 7.5, "center", "bottom"),
         (1, 2): (0.0, -11.0, "center", "top"),
         (2, 2): (4.0, -1.5, "left", "center"),

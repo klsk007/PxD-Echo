@@ -47,10 +47,10 @@ def panel_a_phonons(ax, phonon):
 
     ax.scatter(h3s["omega_dft_meV"], h3s["omega_ml_meV"], s=20, marker="o",
                color=NAVY, edgecolors="white", lw=0.3, zorder=3,
-               label=rf"PxD-Echo-0 $\mathrm{{H_3S}}$ (RMSE {h3s['omega_rmse_meV']:.2f} vs {h3s['omega_base_rmse_meV']:.2f} meV)")
+               label=rf"PxD-Echo-0 $\mathrm{{H_3S}}$ (MAE/RMSE {h3s['omega_mae_meV']:.2f}/{h3s['omega_rmse_meV']:.2f} vs {h3s['omega_base_mae_meV']:.2f}/{h3s['omega_base_rmse_meV']:.2f})")
     ax.scatter(mgb2["omega_dft_meV"], mgb2["omega_ml_meV"], s=22, marker="^",
                color=CORAL, edgecolors="white", lw=0.3, zorder=4,
-               label=rf"PxD-Echo-0 $\mathrm{{MgB_2}}$ (MAE {mgb2['omega_mae_meV']:.2f} vs {mgb2['omega_base_mae_meV']:.2f} meV)")
+               label=rf"PxD-Echo-0 $\mathrm{{MgB_2}}$ (MAE/RMSE {mgb2['omega_mae_meV']:.2f}/{mgb2['omega_rmse_meV']:.2f} vs {mgb2['omega_base_mae_meV']:.2f}/{mgb2['omega_base_rmse_meV']:.2f})")
 
     ax.set(xlim=(0, 230), ylim=(0, 230),
            xticks=[0, 40, 80, 120, 160, 200],
@@ -58,7 +58,7 @@ def panel_a_phonons(ax, phonon):
            xlabel=r"DFT $\hbar\omega$ (meV)",
            ylabel=r"Predicted $\hbar\omega$ (meV)")
     ax.grid(False)
-    ax.legend(loc="upper left", fontsize=5.9, handlelength=1.3, handletextpad=0.35, labelspacing=0.30, frameon=False)
+    ax.legend(loc="upper left", fontsize=5.35, handlelength=1.15, handletextpad=0.30, labelspacing=0.26, frameon=False)
     n_tot = h3s["n_optical_modes"] + mgb2["n_optical_modes"]
     n_imag = h3s["n_imaginary_ml"] + mgb2["n_imaginary_ml"]
     ax.text(0.96, 0.07,
@@ -71,7 +71,7 @@ def panel_a_phonons(ax, phonon):
 
 
 def panel_b_multisc(ax, training):
-    """Exact 6-domain MultiSC validation (n=2,463) vs locked blind test (n=2,217)."""
+    """Exact MultiSC validation (n=2,489) vs locked blind test (n=2,243)."""
     fv = training["final_val_metrics"]
     ft = training["final_blind_test_metrics"]
 
@@ -87,8 +87,8 @@ def panel_b_multisc(ax, training):
     val_vals = [r[1] for r in rows]
     tst_vals = [r[2] for r in rows]
 
-    ax.barh(y - h / 2, val_vals, height=h, color=NAVY, label="Validation (n = 2,463)", zorder=3)
-    ax.barh(y + h / 2, tst_vals, height=h, color=CORAL, label="Blind test (n = 2,217)", zorder=3)
+    ax.barh(y - h / 2, val_vals, height=h, color=NAVY, label="Validation (n = 2,489)", zorder=3)
+    ax.barh(y + h / 2, tst_vals, height=h, color=CORAL, label="Blind test (n = 2,243)", zorder=3)
 
     for i, (_, vv, tv, fmt) in enumerate(rows):
         ax.text(vv + 0.18, i - h / 2, fmt.format(vv), va="center", ha="left",

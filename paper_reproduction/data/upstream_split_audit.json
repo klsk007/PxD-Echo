@@ -19,15 +19,49 @@
     "overlap_with_edengnn_train_or_val": 0
   },
   "multisc_internal_split_integrity": {
-    "census_22364_splits": {
-      "train": 17684,
-      "val": 2463,
-      "test": 2217
-    },
-    "supplemented_22666_splits": {
+    "manuscript_full_corpus_22666_splits": {
       "train": 17934,
       "val": 2489,
-      "test": 2243
+      "test": 2243,
+      "total_atoms": 726526
+    },
+    "domain_splits": {
+      "alexandria_lowdim_pbe": {
+        "train": 9119,
+        "val": 1163,
+        "test": 1106,
+        "total": 11388
+      },
+      "nims_phonondb_pbe": {
+        "train": 6800,
+        "val": 1105,
+        "test": 850,
+        "total": 8755
+      },
+      "mp_vasp_chgcar": {
+        "train": 1274,
+        "val": 157,
+        "test": 168,
+        "total": 1599
+      },
+      "mixed_pbe_and_hydrides": {
+        "train": 551,
+        "val": 45,
+        "test": 100,
+        "total": 696
+      },
+      "nbse2_cdw": {
+        "train": 172,
+        "val": 15,
+        "test": 15,
+        "total": 202
+      },
+      "confined_tubes": {
+        "train": 18,
+        "val": 4,
+        "test": 4,
+        "total": 26
+      }
     },
     "train_val_vs_test_id_overlap": 0,
     "train_val_vs_test_structure_group_overlap": 0

@@ -106,19 +106,35 @@ def panel_a_stacked(ax_top: plt.Axes, ax_bot: plt.Axes, traj: dict) -> None:
 def panel_b_bars(ax: plt.Axes) -> None:
     """Exact full-grid valence density error E_rho (%) across hydride compounds and pooled."""
     colors = (SLATE, NAVY, GOLD, CORAL)
-    arms = ("Zero-shot", "Open-loop (F only)", "Closed-loop (F only)", "PxD-Echo (F + \u03c1)")
+    arms = (
+        "Zero-shot",
+        "Open-loop (F only, ep. 2)",
+        "Closed-loop (F only, ep. 1)",
+        "PxD-Echo (F + \u03c1, ep. 8)",
+    )
     x = np.arange(4)
+    bar_handles = []
     for j, (color, arm) in enumerate(zip(colors, arms)):
         offset = (j - 1.5) * 0.195
-        ax.bar(x + offset, DENSITY[:, j], width=0.175, color=color, label=arm, zorder=3)
+        bc = ax.bar(x + offset, DENSITY[:, j], width=0.175, color=color, label=arm, zorder=3)
+        bar_handles.append(bc)
 
+    # Mark Epoch-8 drifted density of Closed-loop (F only) directly above Pooled gold bar
+    x_pool_arm2 = x[3] + (2 - 1.5) * 0.195
+    ax.plot([x_pool_arm2, x_pool_arm2], [DENSITY[3, 2], ARM2_FINAL_DENSITY],
+            color=GOLD_DARK, lw=0.75, ls=":", zorder=4)
+    ep8_h, = ax.plot(x_pool_arm2, ARM2_FINAL_DENSITY, marker="D", ms=3.8, mfc="white",
+                     mec=GOLD_DARK, mew=0.95, ls="none", label="Closed-loop (F only, ep. 8)", zorder=5)
+
+    handles = bar_handles + [ep8_h]
+    labels = list(arms) + ["Closed-loop (F only, ep. 8)"]
     ax.set_xticks(x, [r"$\mathrm{CaH_6}$", r"$\mathrm{LaH_{10}}$", r"$\mathrm{H_3S}$", "Pooled"])
-    ax.set(xlim=(-0.58, 3.58), ylim=(0.0, 5.95),
-           yticks=[0, 1, 2, 3, 4, 5],
+    ax.set(xlim=(-0.58, 3.58), ylim=(0.0, 6.25),
+           yticks=[0, 1, 2, 3, 4, 5, 6],
            ylabel=r"Density error $E_\rho$ (%)")
     ax.grid(False)
-    ax.legend(ncol=2, loc="upper left", fontsize=5.8, columnspacing=0.75,
-              handlelength=1.1, handletextpad=0.35, frameon=False, labelspacing=0.22)
+    ax.legend(handles, labels, ncol=2, loc="upper left", fontsize=5.35, columnspacing=0.55,
+              handlelength=1.05, handletextpad=0.30, frameon=False, labelspacing=0.20)
 
 
 def panel_c_vjp(ax: plt.Axes) -> None:
