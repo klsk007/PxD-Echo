@@ -143,8 +143,8 @@ def panel_c_vjp(ax: plt.Axes) -> None:
     ax.set_yscale("log")
     ax.grid(False)
     ax.vlines(xpos, DIRECT, FEEDBACK, lw=1.05, color=TEAL, alpha=0.80, zorder=2)
-    ax.plot(xpos, FEEDBACK, "o", color=TEAL, ms=4.8, label="Electronic feedback (VJP)", zorder=4)
-    ax.plot(xpos, DIRECT, "s", color=TEAL, mfc="white", mew=1.05, ms=4.4, label="Direct geometric", zorder=4)
+    ax.plot(xpos, FEEDBACK, "o", color=TEAL, ms=4.8, label=r"Multipole feedback ($\mathbf{F}_{\mathrm{coeff}}$)", zorder=4)
+    ax.plot(xpos, DIRECT, "s", color=TEAL, mfc="white", mew=1.05, ms=4.4, label=r"Direct geometric ($\mathbf{F}_{\mathrm{dir}}$)", zorder=4)
     for x, f, ratio in zip(xpos, FEEDBACK, FEEDBACK / DIRECT):
         ax.annotate(f"{ratio:.0f}\u00d7", (x, f), xytext=(0, 4.0), textcoords="offset points",
                     size=6.4, ha="center", va="bottom", color=INK)
