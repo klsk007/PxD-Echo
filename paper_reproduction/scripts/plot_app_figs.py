@@ -176,7 +176,7 @@ def ed_fig1() -> None:
     h3s_ef = np.array([e["echo_ef_ms"] for e in h3s])
 
     ax.plot(xm, mgo_fwd, "-D", color=TEAL, lw=1.20, ms=3.8,
-            label="MgO PxD-Echo-0 fwd (4.58 ms/atom, 1.43 GB at 128)")
+            label=r"MgO PxD-Echo-0 fwd (4.58 ms atom$^{-1}$, 1.43 GB at 128)")
     ax.plot(xh, h3s_eq, "--s", color=BLUE, lw=1.15, ms=3.8,
             label=r"$\mathrm{H_3S}$ 175 GPa EquiformerV3 (E+F)")
     ax.plot(xh, h3s_ef, "-o", color=CORAL, lw=1.25, ms=4.0,
@@ -190,7 +190,7 @@ def ed_fig1() -> None:
     ax.set_yscale("log")
     ax.set_xticks(xm, [str(v) for v in n_mgo])
     ax.set(xlim=(-0.35, len(n_mgo) - 0.65), ylim=(110, 4200),
-           xlabel=r"Atoms per cell $N$", ylabel="Wall time (ms / step)")
+           xlabel=r"Atoms per cell $N$", ylabel=r"Wall time (ms step$^{-1}$)")
     ax.yaxis.set_major_locator(FixedLocator([150, 300, 600, 1200, 2400]))
     ax.yaxis.set_major_formatter(FixedFormatter(["150", "300", "600", "1200", "2400"]))
     ax.minorticks_off()

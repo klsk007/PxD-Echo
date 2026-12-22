@@ -297,7 +297,7 @@ def build_panel_a(slide):
     ])
     add_circle(slide, 10.86, 3.12, 0.14, fill=WHITE, edge=INK, lw=1.2, text="+", text_sz=13)
     add_arrow(slide, 10.86, 3.56, 10.86, 3.28, color=INK, lw=1.3, sz="sm")
-    add_text(slide, 9.85, 3.58, 2.00, 0.26, [("E_{base} + ΔE_{epc} + E_{screen}", 10.0, False, INK)])
+    add_text(slide, 9.85, 3.58, 2.00, 0.26, [("E_{base} + E_{screen}", 10.0, False, INK)])
     add_arrow(slide, 11.01, 3.12, 11.34, 3.12, color=INK, lw=1.4, sz="sm")
     add_text(slide, 11.32, 2.86, 2.34, 0.56, [
         ("Total energy", 11.8, True, INK),

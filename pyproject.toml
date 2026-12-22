@@ -5,11 +5,17 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "pxd-echo"
 version = "1.0.0"
-description = "PxD-Echo: Universal Electroatomic Potentials Closing the Electron-Lattice Loop in Latent Space"
+description = "PxD-Echo: Universal Electroatomic Potentials Closing the Electron-Lattice Loop"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { file = "LICENSE" }
-authors = [{ name = "Xin Chen", email = "xin.chen@iat.cn" }]
+authors = [
+  { name = "Xin Chen", email = "xin.chen@iat.cn" },
+  { name = "Zhe He" },
+  { name = "Zhen Han" },
+  { name = "Peng Zhang" },
+  { name = "Xinyan Zhang" },
+]
 dependencies = [
   "ase>=3.22",
   "e3nn>=0.5.1",

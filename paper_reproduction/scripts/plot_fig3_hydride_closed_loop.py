@@ -65,7 +65,7 @@ def panel_a_stacked(ax_top: plt.Axes, ax_bot: plt.Axes, traj: dict) -> None:
     ax_top.plot(epochs, a3_f, "-o", color=CORAL, lw=1.25, ms=3.3, mfc=CORAL, mec="white", mew=0.35,
                 label="PxD-Echo (F + \u03c1)", zorder=5)
 
-    ax_top.set(xlim=(-0.4, 8.4), ylim=(15.0, 38.0),
+    ax_top.set(xlim=(-0.4, 8.52), ylim=(15.0, 38.0),
                yticks=[15, 20, 25, 30, 35])
     ax_top.set_ylabel(r"Force MAE (meV $\mathrm{\AA}^{-1}$)", fontsize=6.4)
     ax_top.set_xticks([0, 2, 4, 6, 8])
@@ -82,18 +82,22 @@ def panel_a_stacked(ax_top: plt.Axes, ax_bot: plt.Axes, traj: dict) -> None:
     ax_bot.plot(epochs, a3_r, "-o", color=CORAL, lw=1.25, ms=3.3, mfc=CORAL, mec="white", mew=0.35,
                 label="PxD-Echo (F + \u03c1)", zorder=5)
 
-    # Drift and reduction callout arrows at Epoch 8
-    ax_bot.annotate("", xy=(8.0, a2_r[-1] - 0.06), xytext=(8.0, 2.96),
-                    arrowprops=dict(arrowstyle="-|>", color=GOLD_DARK, lw=0.9, mutation_scale=7))
-    ax_bot.text(7.72, 3.24, "Force-only drift (+31%)", ha="right", va="center",
+    # Drift and reduction callout arrows offset cleanly to x=8.24 to avoid Epoch-8 markers
+    ax_bot.plot([1.0, 8.24], [a2_r[1], a2_r[1]], ls=":", lw=0.65, color=GOLD_DARK, zorder=2)
+    ax_bot.plot([8.0, 8.24], [a2_r[-1], a2_r[-1]], ls=":", lw=0.65, color=GOLD_DARK, zorder=2)
+    ax_bot.annotate("", xy=(8.24, a2_r[-1]), xytext=(8.24, a2_r[1]),
+                    arrowprops=dict(arrowstyle="-|>", color=GOLD_DARK, lw=0.9, mutation_scale=7,
+                                    shrinkA=0, shrinkB=0))
+    ax_bot.text(8.04, 3.25, "Force-only drift (+31%)", ha="right", va="center",
                 fontsize=5.8, fontweight="bold", color=GOLD_DARK)
 
-    ax_bot.annotate("", xy=(8.0, a3_r[-1] + 0.08), xytext=(8.0, 1.92),
-                    arrowprops=dict(arrowstyle="-|>", color=CORAL, lw=0.9, mutation_scale=7))
-    ax_bot.text(7.72, 1.62, "Joint: 0.95% (\u221273%)", ha="right", va="center",
+    ax_bot.annotate("", xy=(8.24, a3_r[-1]), xytext=(8.24, 1.92),
+                    arrowprops=dict(arrowstyle="-|>", color=CORAL, lw=0.9, mutation_scale=7,
+                                    shrinkA=0, shrinkB=0))
+    ax_bot.text(8.04, 1.56, "Joint: 0.95% (\u221273%)", ha="right", va="center",
                 fontsize=5.8, fontweight="bold", color=CORAL)
 
-    ax_bot.set(xlim=(-0.4, 8.4), ylim=(0.65, 4.35),
+    ax_bot.set(xlim=(-0.4, 8.52), ylim=(0.65, 4.35),
                yticks=[1.0, 2.0, 3.0, 4.0],
                xlabel="Training epoch")
     ax_bot.set_ylabel(r"Density error $E_\rho$ (%)", fontsize=6.4)

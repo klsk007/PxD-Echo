@@ -1,10 +1,10 @@
-# PxD-Echo: Universal Electroatomic Potentials Closing the Electron–Lattice Loop in Latent Space
+# PxD-Echo: Universal Electroatomic Potentials Closing the Electron–Lattice Loop
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 Official open-source implementation, trained model weights, benchmark datasets, verification suite, and figure reproduction scripts for:
 
-> **PxD-Echo: Universal Electroatomic Potentials Closing the Electron–Lattice Loop in Latent Space**  
+> **PxD-Echo: Universal Electroatomic Potentials Closing the Electron–Lattice Loop**  
 > Xin Chen, Zhe He, Zhen Han, Peng Zhang & Xinyan Zhang  
 > Contact: `xin.chen@iat.cn`
 

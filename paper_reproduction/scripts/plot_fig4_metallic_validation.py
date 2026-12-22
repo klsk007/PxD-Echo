@@ -120,7 +120,7 @@ def panel_c_walltime(ax, scaling):
     ax.set_yscale("log")
     ax.set_xticks(x, [str(int(v)) for v in n])
     ax.set(xlim=(-0.3, len(n) - 0.7), ylim=(80, 4600),
-           xlabel=r"Atoms per cell $N$", ylabel="Wall time (ms / step)")
+           xlabel=r"Atoms per cell $N$", ylabel=r"Wall time (ms step$^{-1}$)")
     ax.yaxis.set_major_locator(FixedLocator([100, 200, 500, 1000, 2000]))
     ax.yaxis.set_major_formatter(FixedFormatter(["100", "200", "500", "1000", "2000"]))
     ax.minorticks_off()
