@@ -1,0 +1,39 @@
+{
+  "material_id": "mp-978489",
+  "formula": "O3PbSi",
+  "deformation_arm": "rattle",
+  "natoms": 5,
+  "fft_fine_grid": [
+    56,
+    56,
+    56
+  ],
+  "nbands": 22,
+  "kpath": "GXMGRX,MR",
+  "potcar": {
+    "concatenated_sha256": "23e4e216a0d63507a729b49a48ee0fd5250f0cc38ff101d8453e3dcbe798e1f7",
+    "blocks": [
+      {
+        "pseudo_name": "Si",
+        "titel": "PAW_PBE Si 05Jan2001",
+        "vrhfin": "Si: s2p2",
+        "zval": 4.0,
+        "enmax_eV": 245.345
+      },
+      {
+        "pseudo_name": "Pb_d",
+        "titel": "PAW_PBE Pb_d 06Sep2000",
+        "vrhfin": "Pb:",
+        "zval": 14.0,
+        "enmax_eV": 237.835
+      },
+      {
+        "pseudo_name": "O",
+        "titel": "PAW_PBE O 08Apr2002",
+        "vrhfin": "O: s2p4",
+        "zval": 6.0,
+        "enmax_eV": 400.0
+      }
+    ]
+  }
+}

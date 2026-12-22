@@ -1,0 +1,222 @@
+{
+  "system": "MgB2_2x2x1_sc12",
+  "phonon_protocol": {
+    "name": "MgB2_2x2x1_sc12",
+    "cell": [
+      [
+        3.07368,
+        -5.32377,
+        0.0
+      ],
+      [
+        3.07368,
+        5.32377,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        3.53435
+      ]
+    ],
+    "cart": [
+      [
+        1.53684,
+        -0.887295,
+        1.767175
+      ],
+      [
+        1.53684,
+        0.8872949999999998,
+        1.767175
+      ],
+      [
+        3.07368,
+        1.77459,
+        1.767175
+      ],
+      [
+        3.07368,
+        3.54918,
+        1.767175
+      ],
+      [
+        3.07368,
+        -3.54918,
+        1.767175
+      ],
+      [
+        3.07368,
+        -1.77459,
+        1.767175
+      ],
+      [
+        4.61052,
+        -0.887295,
+        1.767175
+      ],
+      [
+        4.61052,
+        0.8872949999999998,
+        1.767175
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.53684,
+        2.661885,
+        0.0
+      ],
+      [
+        1.53684,
+        -2.661885,
+        0.0
+      ],
+      [
+        3.07368,
+        0.0,
+        0.0
+      ]
+    ],
+    "species": [
+      [
+        "B",
+        8
+      ],
+      [
+        "Mg",
+        4
+      ]
+    ],
+    "symbols": [
+      "B",
+      "B",
+      "B",
+      "B",
+      "B",
+      "B",
+      "B",
+      "B",
+      "Mg",
+      "Mg",
+      "Mg",
+      "Mg"
+    ],
+    "pots": [
+      "B",
+      "Mg_pv"
+    ],
+    "encut": 520.0,
+    "kgrid": [
+      4,
+      4,
+      6
+    ],
+    "nbands": 96,
+    "num_wann": 68,
+    "exclude_bands": "1-12",
+    "projections": [
+      "B: s;p",
+      "Mg: s;p;d"
+    ],
+    "froz_above": 4.0,
+    "delta_A": 0.015,
+    "frames": [
+      "ref",
+      "disp_a00_x_p",
+      "disp_a00_x_m",
+      "disp_a00_y_p",
+      "disp_a00_y_m",
+      "disp_a00_z_p",
+      "disp_a00_z_m",
+      "disp_a01_x_p",
+      "disp_a01_x_m",
+      "disp_a01_y_p",
+      "disp_a01_y_m",
+      "disp_a01_z_p",
+      "disp_a01_z_m",
+      "disp_a02_x_p",
+      "disp_a02_x_m",
+      "disp_a02_y_p",
+      "disp_a02_y_m",
+      "disp_a02_z_p",
+      "disp_a02_z_m",
+      "disp_a03_x_p",
+      "disp_a03_x_m",
+      "disp_a03_y_p",
+      "disp_a03_y_m",
+      "disp_a03_z_p",
+      "disp_a03_z_m",
+      "disp_a04_x_p",
+      "disp_a04_x_m",
+      "disp_a04_y_p",
+      "disp_a04_y_m",
+      "disp_a04_z_p",
+      "disp_a04_z_m",
+      "disp_a05_x_p",
+      "disp_a05_x_m",
+      "disp_a05_y_p",
+      "disp_a05_y_m",
+      "disp_a05_z_p",
+      "disp_a05_z_m",
+      "disp_a06_x_p",
+      "disp_a06_x_m",
+      "disp_a06_y_p",
+      "disp_a06_y_m",
+      "disp_a06_z_p",
+      "disp_a06_z_m",
+      "disp_a07_x_p",
+      "disp_a07_x_m",
+      "disp_a07_y_p",
+      "disp_a07_y_m",
+      "disp_a07_z_p",
+      "disp_a07_z_m",
+      "disp_a08_x_p",
+      "disp_a08_x_m",
+      "disp_a08_y_p",
+      "disp_a08_y_m",
+      "disp_a08_z_p",
+      "disp_a08_z_m",
+      "disp_a09_x_p",
+      "disp_a09_x_m",
+      "disp_a09_y_p",
+      "disp_a09_y_m",
+      "disp_a09_z_p",
+      "disp_a09_z_m",
+      "disp_a10_x_p",
+      "disp_a10_x_m",
+      "disp_a10_y_p",
+      "disp_a10_y_m",
+      "disp_a10_z_p",
+      "disp_a10_z_m",
+      "disp_a11_x_p",
+      "disp_a11_x_m",
+      "disp_a11_y_p",
+      "disp_a11_y_m",
+      "disp_a11_z_p",
+      "disp_a11_z_m"
+    ]
+  },
+  "potcar": {
+    "concatenated_sha256": "c6577b291e49e72a2159156ae3eb2b2b1e57c2231d614941bd5f128029ee800a",
+    "blocks": [
+      {
+        "pseudo_name": "B",
+        "titel": "PAW_PBE B 06Sep2000",
+        "vrhfin": "B: s2p1",
+        "zval": 3.0,
+        "enmax_eV": 318.614
+      },
+      {
+        "pseudo_name": "Mg_pv",
+        "titel": "PAW_PBE Mg_pv 13Apr2007",
+        "vrhfin": "Mg: p6s2",
+        "zval": 8.0,
+        "enmax_eV": 403.929
+      }
+    ]
+  }
+}

@@ -151,7 +151,18 @@ stress = atoms.get_stress()
 
 ---
 
-## Tier 4: End-to-End Dataset Curation & Training Pipelines
+## Tier 4: End-to-End Dataset Curation, VASP Protocols & Training Pipelines
+
+### 4.0 Re-running VASP Zero-SCF Band (`Fig. 5`) & Finite-Displacement Phonon (`Fig. 4a`) Calculations
+
+In accordance with the VASP Software GmbH license, proprietary `POTCAR` files are never redistributed; instead, [`paper_reproduction/vasp_inputs/`](paper_reproduction/vasp_inputs/README.md) provides all exact deformed `POSCAR`, `INCAR`, `KPOINTS`, and verified PAW PBE `TITEL` / `ZVAL` / `SHA-256` specifications (`POTCAR_SPEC.json`), plus a turnkey builder that concatenates and verifies your local licensed `potpaw_PBE` library:
+
+```bash
+# Materialize 15 SCF/0-SCF band directories (5 deformed crystals) + 122 phonon frames (H3S & MgB2):
+python paper_reproduction/vasp_inputs/prepare_vasp_runs.py \
+  --out-dir runs/vasp_repro \
+  --potcar-dir /path/to/vasp/potpaw_PBE
+```
 
 ### 4.1 Four-Arm Megabar Hydride Ablation (`Fig. 3` & `Extended Data Table 1`)
 

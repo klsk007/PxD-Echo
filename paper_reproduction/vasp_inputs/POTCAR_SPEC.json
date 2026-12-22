@@ -1,0 +1,576 @@
+{
+  "license_notice": "Raw VASP POTCAR files are proprietary to VASP Software GmbH and are intentionally omitted from this open-source repository. Licensed VASP users can concatenate exact matching POTCAR files from their local potpaw_PBE library using `prepare_vasp_runs.py --potcar-dir /path/to/potpaw_PBE` (and `scripts/generate_hydride_vasp_suite.py --potcar-dir /path/to/potpaw_PBE` for the 117-frame megabar hydride suite).",
+  "hydride_117_ablation_potcars": {
+    "H": "H_h (hard PAW PBE, ENCUT = 650 eV)",
+    "S": "S_h (hard PAW PBE, ENCUT = 650 eV)",
+    "Ca": "Ca_sv (PAW PBE, ENCUT = 650 eV)",
+    "La": "La (PAW PBE, ENCUT = 650 eV)"
+  },
+  "zeroscf_band5": {
+    "mp-1009831": {
+      "material_id": "mp-1009831",
+      "formula": "NTa",
+      "deformation_arm": "rattle",
+      "natoms": 2,
+      "fft_fine_grid": [
+        40,
+        40,
+        40
+      ],
+      "nbands": 12,
+      "kpath": "GXMGRX,MR",
+      "potcar": {
+        "concatenated_sha256": "51f03bdba1d4c8de70803e3263a6d1789fda974e8c8767eaaf2ca4d28fb8f41e",
+        "blocks": [
+          {
+            "pseudo_name": "Ta_pv",
+            "titel": "PAW_PBE Ta_pv 07Sep2000",
+            "vrhfin": "Ta:  5p6s5d",
+            "zval": 11.0,
+            "enmax_eV": 223.667
+          },
+          {
+            "pseudo_name": "N",
+            "titel": "PAW_PBE N 08Apr2002",
+            "vrhfin": "N: s2p3",
+            "zval": 5.0,
+            "enmax_eV": 400.0
+          }
+        ]
+      }
+    },
+    "mp-1018063": {
+      "material_id": "mp-1018063",
+      "formula": "H3Er",
+      "deformation_arm": "strain",
+      "natoms": 4,
+      "fft_fine_grid": [
+        56,
+        56,
+        56
+      ],
+      "nbands": 10,
+      "kpath": "GXLTWRX1ZGYSW,L1Y,Y1Z",
+      "potcar": {
+        "concatenated_sha256": "654fc0f330e3ee6b43bfdf947b343d7b3da51e4c83797460f76e3898a889c4ec",
+        "blocks": [
+          {
+            "pseudo_name": "Er_3",
+            "titel": "PAW_PBE Er_3 06Sep2000",
+            "vrhfin": "Er : [core=Xe4]",
+            "zval": 9.0,
+            "enmax_eV": 155.037
+          },
+          {
+            "pseudo_name": "H",
+            "titel": "PAW_PBE H 15Jun2001",
+            "vrhfin": "H: ultrasoft test",
+            "zval": 1.0,
+            "enmax_eV": 250.0
+          }
+        ]
+      }
+    },
+    "mp-1080111": {
+      "material_id": "mp-1080111",
+      "formula": "B6Mo2",
+      "deformation_arm": "rattle",
+      "natoms": 8,
+      "fft_fine_grid": [
+        64,
+        64,
+        64
+      ],
+      "nbands": 26,
+      "kpath": "GLB1,BZGX,QFP1Z,LP",
+      "potcar": {
+        "concatenated_sha256": "bd55941a278aa6d49f70bdee28630879fdb711b03fc04f21b838d14c3c59061b",
+        "blocks": [
+          {
+            "pseudo_name": "B",
+            "titel": "PAW_PBE B 06Sep2000",
+            "vrhfin": "B: s2p1",
+            "zval": 3.0,
+            "enmax_eV": 318.614
+          },
+          {
+            "pseudo_name": "Mo_pv",
+            "titel": "PAW_PBE Mo_pv 04Feb2005",
+            "vrhfin": "Mo: 4p5s4d",
+            "zval": 12.0,
+            "enmax_eV": 224.584
+          }
+        ]
+      }
+    },
+    "mp-978489": {
+      "material_id": "mp-978489",
+      "formula": "O3PbSi",
+      "deformation_arm": "rattle",
+      "natoms": 5,
+      "fft_fine_grid": [
+        56,
+        56,
+        56
+      ],
+      "nbands": 22,
+      "kpath": "GXMGRX,MR",
+      "potcar": {
+        "concatenated_sha256": "23e4e216a0d63507a729b49a48ee0fd5250f0cc38ff101d8453e3dcbe798e1f7",
+        "blocks": [
+          {
+            "pseudo_name": "Si",
+            "titel": "PAW_PBE Si 05Jan2001",
+            "vrhfin": "Si: s2p2",
+            "zval": 4.0,
+            "enmax_eV": 245.345
+          },
+          {
+            "pseudo_name": "Pb_d",
+            "titel": "PAW_PBE Pb_d 06Sep2000",
+            "vrhfin": "Pb:",
+            "zval": 14.0,
+            "enmax_eV": 237.835
+          },
+          {
+            "pseudo_name": "O",
+            "titel": "PAW_PBE O 08Apr2002",
+            "vrhfin": "O: s2p4",
+            "zval": 6.0,
+            "enmax_eV": 400.0
+          }
+        ]
+      }
+    },
+    "mp-10733": {
+      "material_id": "mp-10733",
+      "formula": "O3Sm2",
+      "deformation_arm": "strain",
+      "natoms": 5,
+      "fft_fine_grid": [
+        56,
+        56,
+        96
+      ],
+      "nbands": 24,
+      "kpath": "GMKGALHA,LM,KH",
+      "potcar": {
+        "concatenated_sha256": "d33f60184e144bd16f69812a41e741e0accf110fca01b0c790c5a1123d873973",
+        "blocks": [
+          {
+            "pseudo_name": "Sm_3",
+            "titel": "PAW_PBE Sm_3 07Sep2000",
+            "vrhfin": "Sm : [core=Xe4]",
+            "zval": 11.0,
+            "enmax_eV": 177.087
+          },
+          {
+            "pseudo_name": "O",
+            "titel": "PAW_PBE O 08Apr2002",
+            "vrhfin": "O: s2p4",
+            "zval": 6.0,
+            "enmax_eV": 400.0
+          }
+        ]
+      }
+    }
+  },
+  "phonons_finite_disp": {
+    "H3S_175GPa_conv8": {
+      "system": "H3S_175GPa_conv8",
+      "phonon_protocol": {
+        "name": "H3S_175GPa_conv8",
+        "cell": [
+          [
+            2.98,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            2.98,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            2.98
+          ]
+        ],
+        "cart": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.49,
+            1.49,
+            1.49
+          ],
+          [
+            1.49,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.49,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.49
+          ],
+          [
+            0.0,
+            1.49,
+            1.49
+          ],
+          [
+            1.49,
+            0.0,
+            1.49
+          ],
+          [
+            1.49,
+            1.49,
+            0.0
+          ]
+        ],
+        "species": [
+          [
+            "S",
+            2
+          ],
+          [
+            "H",
+            6
+          ]
+        ],
+        "symbols": [
+          "S",
+          "S",
+          "H",
+          "H",
+          "H",
+          "H",
+          "H",
+          "H"
+        ],
+        "pots": [
+          "S_h",
+          "H_h"
+        ],
+        "encut": 650.0,
+        "kgrid": [
+          6,
+          6,
+          6
+        ],
+        "nbands": 48,
+        "num_wann": 24,
+        "exclude_bands": null,
+        "projections": [
+          "S: s;p;d",
+          "H: s"
+        ],
+        "froz_above": 5.0,
+        "delta_A": 0.015,
+        "frames": [
+          "ref",
+          "disp_a00_x_p",
+          "disp_a00_x_m",
+          "disp_a00_y_p",
+          "disp_a00_y_m",
+          "disp_a00_z_p",
+          "disp_a00_z_m",
+          "disp_a01_x_p",
+          "disp_a01_x_m",
+          "disp_a01_y_p",
+          "disp_a01_y_m",
+          "disp_a01_z_p",
+          "disp_a01_z_m",
+          "disp_a02_x_p",
+          "disp_a02_x_m",
+          "disp_a02_y_p",
+          "disp_a02_y_m",
+          "disp_a02_z_p",
+          "disp_a02_z_m",
+          "disp_a03_x_p",
+          "disp_a03_x_m",
+          "disp_a03_y_p",
+          "disp_a03_y_m",
+          "disp_a03_z_p",
+          "disp_a03_z_m",
+          "disp_a04_x_p",
+          "disp_a04_x_m",
+          "disp_a04_y_p",
+          "disp_a04_y_m",
+          "disp_a04_z_p",
+          "disp_a04_z_m",
+          "disp_a05_x_p",
+          "disp_a05_x_m",
+          "disp_a05_y_p",
+          "disp_a05_y_m",
+          "disp_a05_z_p",
+          "disp_a05_z_m",
+          "disp_a06_x_p",
+          "disp_a06_x_m",
+          "disp_a06_y_p",
+          "disp_a06_y_m",
+          "disp_a06_z_p",
+          "disp_a06_z_m",
+          "disp_a07_x_p",
+          "disp_a07_x_m",
+          "disp_a07_y_p",
+          "disp_a07_y_m",
+          "disp_a07_z_p",
+          "disp_a07_z_m"
+        ]
+      },
+      "potcar": {
+        "concatenated_sha256": "8320b6474590f32305aa11b45030973efc9aeb8d9b131dade711a76ea6d88cc2",
+        "blocks": [
+          {
+            "pseudo_name": "S_h",
+            "titel": "PAW_PBE S_h 08Apr2002",
+            "vrhfin": "S : s2p4",
+            "zval": 6.0,
+            "enmax_eV": 402.436
+          },
+          {
+            "pseudo_name": "H_h",
+            "titel": "PAW_PBE H_h 06Feb2004",
+            "vrhfin": "H: ultrasoft test",
+            "zval": 1.0,
+            "enmax_eV": 700.0
+          }
+        ]
+      }
+    },
+    "MgB2_2x2x1_sc12": {
+      "system": "MgB2_2x2x1_sc12",
+      "phonon_protocol": {
+        "name": "MgB2_2x2x1_sc12",
+        "cell": [
+          [
+            3.07368,
+            -5.32377,
+            0.0
+          ],
+          [
+            3.07368,
+            5.32377,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            3.53435
+          ]
+        ],
+        "cart": [
+          [
+            1.53684,
+            -0.887295,
+            1.767175
+          ],
+          [
+            1.53684,
+            0.8872949999999998,
+            1.767175
+          ],
+          [
+            3.07368,
+            1.77459,
+            1.767175
+          ],
+          [
+            3.07368,
+            3.54918,
+            1.767175
+          ],
+          [
+            3.07368,
+            -3.54918,
+            1.767175
+          ],
+          [
+            3.07368,
+            -1.77459,
+            1.767175
+          ],
+          [
+            4.61052,
+            -0.887295,
+            1.767175
+          ],
+          [
+            4.61052,
+            0.8872949999999998,
+            1.767175
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.53684,
+            2.661885,
+            0.0
+          ],
+          [
+            1.53684,
+            -2.661885,
+            0.0
+          ],
+          [
+            3.07368,
+            0.0,
+            0.0
+          ]
+        ],
+        "species": [
+          [
+            "B",
+            8
+          ],
+          [
+            "Mg",
+            4
+          ]
+        ],
+        "symbols": [
+          "B",
+          "B",
+          "B",
+          "B",
+          "B",
+          "B",
+          "B",
+          "B",
+          "Mg",
+          "Mg",
+          "Mg",
+          "Mg"
+        ],
+        "pots": [
+          "B",
+          "Mg_pv"
+        ],
+        "encut": 520.0,
+        "kgrid": [
+          4,
+          4,
+          6
+        ],
+        "nbands": 96,
+        "num_wann": 68,
+        "exclude_bands": "1-12",
+        "projections": [
+          "B: s;p",
+          "Mg: s;p;d"
+        ],
+        "froz_above": 4.0,
+        "delta_A": 0.015,
+        "frames": [
+          "ref",
+          "disp_a00_x_p",
+          "disp_a00_x_m",
+          "disp_a00_y_p",
+          "disp_a00_y_m",
+          "disp_a00_z_p",
+          "disp_a00_z_m",
+          "disp_a01_x_p",
+          "disp_a01_x_m",
+          "disp_a01_y_p",
+          "disp_a01_y_m",
+          "disp_a01_z_p",
+          "disp_a01_z_m",
+          "disp_a02_x_p",
+          "disp_a02_x_m",
+          "disp_a02_y_p",
+          "disp_a02_y_m",
+          "disp_a02_z_p",
+          "disp_a02_z_m",
+          "disp_a03_x_p",
+          "disp_a03_x_m",
+          "disp_a03_y_p",
+          "disp_a03_y_m",
+          "disp_a03_z_p",
+          "disp_a03_z_m",
+          "disp_a04_x_p",
+          "disp_a04_x_m",
+          "disp_a04_y_p",
+          "disp_a04_y_m",
+          "disp_a04_z_p",
+          "disp_a04_z_m",
+          "disp_a05_x_p",
+          "disp_a05_x_m",
+          "disp_a05_y_p",
+          "disp_a05_y_m",
+          "disp_a05_z_p",
+          "disp_a05_z_m",
+          "disp_a06_x_p",
+          "disp_a06_x_m",
+          "disp_a06_y_p",
+          "disp_a06_y_m",
+          "disp_a06_z_p",
+          "disp_a06_z_m",
+          "disp_a07_x_p",
+          "disp_a07_x_m",
+          "disp_a07_y_p",
+          "disp_a07_y_m",
+          "disp_a07_z_p",
+          "disp_a07_z_m",
+          "disp_a08_x_p",
+          "disp_a08_x_m",
+          "disp_a08_y_p",
+          "disp_a08_y_m",
+          "disp_a08_z_p",
+          "disp_a08_z_m",
+          "disp_a09_x_p",
+          "disp_a09_x_m",
+          "disp_a09_y_p",
+          "disp_a09_y_m",
+          "disp_a09_z_p",
+          "disp_a09_z_m",
+          "disp_a10_x_p",
+          "disp_a10_x_m",
+          "disp_a10_y_p",
+          "disp_a10_y_m",
+          "disp_a10_z_p",
+          "disp_a10_z_m",
+          "disp_a11_x_p",
+          "disp_a11_x_m",
+          "disp_a11_y_p",
+          "disp_a11_y_m",
+          "disp_a11_z_p",
+          "disp_a11_z_m"
+        ]
+      },
+      "potcar": {
+        "concatenated_sha256": "c6577b291e49e72a2159156ae3eb2b2b1e57c2231d614941bd5f128029ee800a",
+        "blocks": [
+          {
+            "pseudo_name": "B",
+            "titel": "PAW_PBE B 06Sep2000",
+            "vrhfin": "B: s2p1",
+            "zval": 3.0,
+            "enmax_eV": 318.614
+          },
+          {
+            "pseudo_name": "Mg_pv",
+            "titel": "PAW_PBE Mg_pv 13Apr2007",
+            "vrhfin": "Mg: p6s2",
+            "zval": 8.0,
+            "enmax_eV": 403.929
+          }
+        ]
+      }
+    }
+  }
+}

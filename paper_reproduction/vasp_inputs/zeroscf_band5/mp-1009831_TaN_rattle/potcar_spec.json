@@ -1,0 +1,32 @@
+{
+  "material_id": "mp-1009831",
+  "formula": "NTa",
+  "deformation_arm": "rattle",
+  "natoms": 2,
+  "fft_fine_grid": [
+    40,
+    40,
+    40
+  ],
+  "nbands": 12,
+  "kpath": "GXMGRX,MR",
+  "potcar": {
+    "concatenated_sha256": "51f03bdba1d4c8de70803e3263a6d1789fda974e8c8767eaaf2ca4d28fb8f41e",
+    "blocks": [
+      {
+        "pseudo_name": "Ta_pv",
+        "titel": "PAW_PBE Ta_pv 07Sep2000",
+        "vrhfin": "Ta:  5p6s5d",
+        "zval": 11.0,
+        "enmax_eV": 223.667
+      },
+      {
+        "pseudo_name": "N",
+        "titel": "PAW_PBE N 08Apr2002",
+        "vrhfin": "N: s2p3",
+        "zval": 5.0,
+        "enmax_eV": 400.0
+      }
+    ]
+  }
+}

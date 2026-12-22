@@ -1,0 +1,32 @@
+{
+  "material_id": "mp-1018063",
+  "formula": "H3Er",
+  "deformation_arm": "strain",
+  "natoms": 4,
+  "fft_fine_grid": [
+    56,
+    56,
+    56
+  ],
+  "nbands": 10,
+  "kpath": "GXLTWRX1ZGYSW,L1Y,Y1Z",
+  "potcar": {
+    "concatenated_sha256": "654fc0f330e3ee6b43bfdf947b343d7b3da51e4c83797460f76e3898a889c4ec",
+    "blocks": [
+      {
+        "pseudo_name": "Er_3",
+        "titel": "PAW_PBE Er_3 06Sep2000",
+        "vrhfin": "Er : [core=Xe4]",
+        "zval": 9.0,
+        "enmax_eV": 155.037
+      },
+      {
+        "pseudo_name": "H",
+        "titel": "PAW_PBE H 15Jun2001",
+        "vrhfin": "H: ultrasoft test",
+        "zval": 1.0,
+        "enmax_eV": 250.0
+      }
+    ]
+  }
+}

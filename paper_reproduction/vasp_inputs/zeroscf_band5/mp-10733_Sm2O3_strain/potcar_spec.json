@@ -1,0 +1,32 @@
+{
+  "material_id": "mp-10733",
+  "formula": "O3Sm2",
+  "deformation_arm": "strain",
+  "natoms": 5,
+  "fft_fine_grid": [
+    56,
+    56,
+    96
+  ],
+  "nbands": 24,
+  "kpath": "GMKGALHA,LM,KH",
+  "potcar": {
+    "concatenated_sha256": "d33f60184e144bd16f69812a41e741e0accf110fca01b0c790c5a1123d873973",
+    "blocks": [
+      {
+        "pseudo_name": "Sm_3",
+        "titel": "PAW_PBE Sm_3 07Sep2000",
+        "vrhfin": "Sm : [core=Xe4]",
+        "zval": 11.0,
+        "enmax_eV": 177.087
+      },
+      {
+        "pseudo_name": "O",
+        "titel": "PAW_PBE O 08Apr2002",
+        "vrhfin": "O: s2p4",
+        "zval": 6.0,
+        "enmax_eV": 400.0
+      }
+    ]
+  }
+}

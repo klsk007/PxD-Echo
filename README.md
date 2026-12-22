@@ -99,6 +99,7 @@ PxD-Echo/
 ├── examples/                  # Example POSCARs (H3S_175GPa.vasp, Si.vasp), template manifest & quickstart_demo.py
 ├── paper_reproduction/        # One-command table & figure reproduction suite
 │   ├── data/                  # Archived benchmark audits, GPU scaling, 0-SCF bands, 3D H3S drho & PbSiO3 dV_KS
+│   ├── vasp_inputs/           # Legal POSCAR/INCAR/KPOINTS & PAW TITEL specs for 0-SCF bands & optical phonons
 │   ├── scripts/               # Publication figure scripts (Figs. 1–6 & Extended Data Figs. 1–2)
 │   ├── reproduce_all.py       # Master single-command reproduction driver (tables + figures + live VJP demo)
 │   ├── reproduce_all_tables.py

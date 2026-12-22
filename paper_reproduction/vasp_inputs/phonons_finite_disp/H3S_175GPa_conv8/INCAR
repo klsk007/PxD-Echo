@@ -1,0 +1,33 @@
+SYSTEM = H3S_175GPa_conv8_ref
+ENCUT = 650.0
+PREC = Accurate
+EDIFF = 1E-8
+NELM = 120
+IBRION = -1
+NSW = 0
+LREAL = .FALSE.
+ADDGRID = .TRUE.
+LASPH = .TRUE.
+ISMEAR = 1
+SIGMA = 0.20
+ISPIN = 1
+ISTART = 0
+ICHARG = 2
+ALGO = Normal
+NBANDS = 48
+ISYM = -1
+NCORE = 1
+LWAVE = .FALSE.
+LCHARG = .FALSE.
+LWANNIER90 = .TRUE.
+LWRITE_MMN_AMN = .TRUE.
+NUM_WANN = 24
+WANNIER90_WIN = "
+num_wann = 24
+search_shells = 100
+kmesh_tol = 1.0e-8
+begin projections
+S: s;p;d
+H: s
+end projections
+"
