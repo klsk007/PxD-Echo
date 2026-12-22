@@ -367,7 +367,7 @@ def main() -> None:
         axes[4], spectra["nims:wurtzite-AlP"],
         xlim=(10.0, 78.0), ylim=(-38.0, 76.0), yticks=[-25, 0, 25, 50, 75],
         crystal_label="Wurtzite AlP",
-        eps0_text=r"$\bar{\varepsilon}_0 = 10.51$ vs $10.27$",
+        eps0_text=r"$\bar{\varepsilon}_0$: $10.51$ DFT vs $10.27$ ML",
         rs_text_xy=(60.2, 42.0), to_x_offset=-1.2, lo_x_offset=1.0,
         show_ylabel=True,
     )
@@ -375,7 +375,7 @@ def main() -> None:
         axes[5], spectra["nims:zincblende-BeO"],
         xlim=(20.0, 152.0), ylim=(-75.0, 152.0), yticks=[-50, 0, 50, 100, 150],
         crystal_label="Zincblende BeO",
-        eps0_text=r"$\bar{\varepsilon}_0 = 7.01$ vs $5.34$",
+        eps0_text=r"$\bar{\varepsilon}_0$: $7.01$ DFT vs $5.34$ ML",
         rs_text_xy=(92.0, 96.0), to_x_offset=-2.5, lo_x_offset=2.0,
         show_ylabel=False,
     )
